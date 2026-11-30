@@ -52,7 +52,7 @@
                         }).join(''));
                         const payload = JSON.parse(jsonPayload);
                         
-                        if (payload.exp) {
+                        if (typeof payload.exp === 'number') {
                             const currentTime = Math.floor(Date.now() / 1000);
                             if (payload.exp > currentTime) {
                                 isAuthenticated = true;

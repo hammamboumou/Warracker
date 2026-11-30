@@ -38,10 +38,10 @@ const formatDateSafe = (value) => {
 };
 
 const escapeHtml = (text = '') => {
-	if (typeof text !== 'string') return '';
-	const div = document.createElement('div');
-	div.textContent = text;
-	return div.innerHTML;
+	if (text === null || text === undefined) return '';
+	return String(text).replace(/[&<>"']/g, (s) => ({
+		'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+	}[s]));
 };
 
 function queryDom() {

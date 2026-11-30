@@ -457,6 +457,20 @@ SITE_SETTING_KEYS = frozenset({
     'paperless_strict_ownership',
 })
 
+# Boolean-like site settings normalized to canonical 'true' / 'false' strings
+# on both read (GET /api/admin/settings) and write (PUT /api/admin/settings).
+BOOLEAN_SITE_SETTING_KEYS = frozenset({
+    'registration_enabled',
+    'oidc_enabled',
+    'oidc_only_mode',
+    'oidc_skip_login_screen',
+    'apprise_enabled',
+    'global_view_enabled',
+    'global_view_admin_only',
+    'paperless_enabled',
+    'paperless_strict_ownership',
+})
+
 # Setting keys whose values must never appear in audit entries, beyond
 # the substring heuristic below. Apprise URLs embed credentials in the
 # URL itself (tokens, webhook ids, userinfo), and the key name matches
@@ -551,8 +565,8 @@ def get_site_settings():
                     continue
                 
                 # For boolean-like string settings, ensure they are 'true' or 'false'
-                if key in ['registration_enabled', 'oidc_enabled', 'oidc_only_mode', 'oidc_skip_login_screen', 'apprise_enabled', 'global_view_enabled', 'global_view_admin_only', 'paperless_enabled', 'paperless_strict_ownership']:
-                    settings_to_return[key] = 'true' if value.lower() == 'true' else 'false'
+                if key in BOOLEAN_SITE_SETTING_KEYS:
+                    settings_to_return[key] = 'true' if str(value).lower() == 'true' else 'false'
                 else:
                     settings_to_return[key] = value
 
@@ -625,7 +639,7 @@ def update_site_settings():
                     continue
 
                 # Sanitize boolean-like string values
-                if key in ['registration_enabled', 'oidc_enabled', 'oidc_only_mode', 'oidc_skip_login_screen', 'global_view_enabled', 'global_view_admin_only', 'paperless_enabled']:
+                if key in BOOLEAN_SITE_SETTING_KEYS:
                     value = 'true' if str(value).lower() == 'true' else 'false'
                 
                 # Check if it's an OIDC related key that requires restart
